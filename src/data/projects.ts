@@ -296,4 +296,51 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: 'hackerrank-orchestrate',
+    github: 'https://github.com/huellasenarena/campaign-budget-agent',
+    title: 'Mi primer hackathon: HackerRank Orchestrate',
+    summary:
+      'En 24 horas diseñé, creé y evalué un agente que recomienda estrategias de publicidad.',
+    stack: ['Python', 'Claude Haiku 5.5', 'Claude Sonnet 5.5', 'SQLite'],
+    caseStudy: {
+      sections: [
+        {
+          title: 'Motivación',
+          body: [
+            'Hasta ahora la mayor parte de mis proyectos se enfocaron en arreglar mis propios problemas, como estudiar vocabulario o escribir de manera fácil, pero, queriendo arreglar el problema de un cliente imaginario, decidí inscribirme a mi primer hackathon, el “Orchestrate” de HackerRank. Durante un día diseñé, creé y probé un agente cuyo propósito fue elegir campañas de publicidad para financiar.',
+            'Los participantes teníamos datos sobre los requisitos de los clientes (por ejemplo, cuánto gastan) e información sobre su publicidad hasta ahora (por ejemplo, la tasa de desinstalación de una app). Tuvimos que decidir cómo leer los datos, qué modelos utilizar y cómo verificar que la salida del agente era útil.',
+          ],
+        },
+        {
+          title: 'Lo que hice',
+          body: [
+            'Había estas tres preguntas ya mencionadas: 1. la arquitectura, 2. el modelo, 3. la evaluación.',
+            '1. Había tres maneras: un modelo para todo, reglas para todo o una arquitectura híbrida.',
+            'Todas tienen sus ventajas y desventajas. Yo elegí la tercera opción: un modelo híbrido, porque los datos necesitaban la lectura de un LLM para comprenderlos mejor. Había frases bastante complicadas para un mero modelo basado en reglas rígidas. Pero al mismo tiempo quería minimizar los errores de cálculo que puede cometer un LLM, como comparar mal los costos de dos campañas. Así que un modelo que primero lee con un LLM y luego pasa la información al código me pareció la mejor opción.',
+            '2. Habiendo decidido utilizar un LLM, tuve que decidir cuál. Aquí mi limitación principal fue el costo: no quería gastar mucho en un hackathon gratis que dura un día. Así que elegí Claude Haiku, un modelo pequeño, rápido y con una buena relación entre precio y funcionalidad. Si fuera a implementar esto realmente, elegiría un modelo más grande, capaz de leer mejor los datos sin errores, pero al mismo tiempo no demasiado caro.',
+            '3. Para evaluar tuvimos la limitación de tiempo: hacer una evaluación humana es difícil con una base de datos tan grande y con vocabulario técnico. Pero tampoco quería depender completamente de Haiku para evaluar el agente, ya que había visto unos errores con Haiku. Así que busqué un equilibrio: evaluar primero con Haiku y luego utilizar un modelo más grande (Sonnet) con una selección aleatoria de 40 resultados.',
+            'Lo que descubrí es que en ciertas áreas (los presupuestos, por ejemplo), el agente puede respetar bien las reglas de la campaña (0 % de estas reglas fueron violadas). El problema fue la salida: según el juez (Haiku), el texto escrito por el modelo falló en el 38 % de los casos. Para mejorar esto, hay que utilizar un mejor modelo y, pues, una evaluación humana.',
+            'Una evaluación humana periódica todos los días sería lo mejor, pero, como dije, no es realista dado el alcance del proyecto.',
+          ],
+        },
+        {
+          title: 'Lo que aprendí',
+          body: [
+            'Para mí las conclusiones más importantes vinieron de la entrevista, donde no bastó una respuesta como “Un modelo pequeño tuvo errores”. *Tuve que dar casos concretos, explicar por qué y pensar en soluciones.* Esta mentalidad es lo que voy a seguir desarrollando: lo importante para un ingeniero no es la decisión en sí misma, sino el *porqué*.',
+            'Me pidieron, por ejemplo, dar un caso donde un *standard baseline* no funcionó pero mi agente sí, y no sabía qué decir porque no había evaluado los datos con tanto detenimiento. Dije que, para responder, examinaría los datos y compararía la salida de un modelo sencillo con la del mío, pero no pude dar una respuesta muy esclarecedora...',
+            'Me preguntaron qué pasa cuando hay un error del pipeline, un caso al que tampoco había dado mucha consideración, y tuve que explicar con el código exacto que utiliza mi agente en este caso. ¡Pero mi código no tenía esto, jaja! Así que respondí que era una buena idea considerar este caso y una buena evolución para el proyecto, pero que mi solución actual no lo tenía.',
+            'Considerar casos particulares y la posibilidad de error fue la lección más útil, y me ayudará mientras sigo desarrollando.',
+            'Gracias, HackerRank.',
+          ],
+        },
+      ],
+      stack: [
+        { layer: 'Lenguaje', tech: 'Python 3.12' },
+        { layer: 'IA (agente)', tech: 'Claude Haiku 5.5: lee las reglas escritas y redacta la recomendación' },
+        { layer: 'Evaluación', tech: 'Claude Haiku 5.5 (juez, 500 casos) · Claude Sonnet 5.5 (muestra de 40)' },
+        { layer: 'Datos', tech: 'SQLite' },
+      ],
+    },
+  },
 ];
