@@ -13,6 +13,10 @@ const heroPhotos = [
   { file: 'street.jpg',   caption: { es: 'La universidad. La intersección. Tomé la izquierda.', en: '' } },
 ];
 
+// Frases de la portada: se turnan con las fotos (foto 1 → frase 1, foto 2 → frase 2, foto 3 → frase 1…).
+// Las vacías no se muestran.
+const taglines = [t('hero.tagline'), t('hero.tagline2')].filter(Boolean);
+
 const showMarker = import.meta.env.DEV;
 const captions = heroPhotos.map(({ file, caption }) =>
   caption[lang] || (showMarker ? `[pie de foto: ${file} — lo escribe Jack]` : '')
@@ -20,7 +24,11 @@ const captions = heroPhotos.map(({ file, caption }) =>
 ---
 
 <section class="hero container" id="hero">
-  <h1>{t('hero.tagline')}</h1>
+  <h1 class="frases">
+    {taglines.map((frase, i) => (
+      <span class:list={['frase', { oculta: i !== 0 }]} aria-hidden={i !== 0 ? 'true' : undefined}>{frase}</span>
+    ))}
+  </h1>
   <p class="sub">{t('hero.sub')}</p>
 
   <figure>
@@ -55,6 +63,16 @@ const captions = heroPhotos.map(({ file, caption }) =>
     font-size: 2.1rem;
     line-height: 1.25;
     margin: 0 0 12px;
+  }
+
+  /* Las frases se apilan en el mismo lugar (el alto es el de la más larga) y cambian junto con la foto */
+  .frases {
+    display: grid;
+  }
+
+  .frase {
+    grid-area: 1 / 1;
+    transition: opacity 1.2s ease;
   }
 
   .sub {
@@ -122,6 +140,13 @@ const captions = heroPhotos.map(({ file, caption }) =>
   // Fundido entre fotos (y sus pies). Con reduced-motion, base.css quita la transición y el cambio es instantáneo.
   const fotos = Array.from(document.querySelectorAll<HTMLImageElement>('.foto img'));
   const pies = Array.from(document.querySelectorAll<HTMLElement>('.pie'));
+  const frases = Array.from(document.querySelectorAll<HTMLElement>('.frase'));
+  const mostrarFrase = (i: number) =>
+    frases.forEach((f, j) => {
+      f.classList.toggle('oculta', j !== i);
+      if (j === i) f.removeAttribute('aria-hidden');
+      else f.setAttribute('aria-hidden', 'true');
+    });
   if (fotos.length > 1) {
     fotos.forEach((img) => (img.loading = 'eager'));
     let actual = 0;
@@ -131,6 +156,7 @@ const captions = heroPhotos.map(({ file, caption }) =>
       actual = (actual + 1) % fotos.length;
       fotos[actual].classList.remove('oculta');
       pies[actual]?.classList.remove('oculta');
+      if (frases.length > 1) mostrarFrase(actual % frases.length);
     }, 6500);
   }
 </script>

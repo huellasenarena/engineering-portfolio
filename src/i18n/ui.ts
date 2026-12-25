@@ -8,7 +8,8 @@ export const ui = {
     'nav.about': 'Sobre mí',
     'nav.contact': 'Contacto',
 
-    'hero.tagline': 'Desarrollador full stack buscando ir de 1 a 0; utilizo software para eliminar lo que nos pesa.',
+    'hero.tagline': 'Desarrollador full stack buscando ir de 1 a 0; utilizo software para eliminar lo que nos pesa',
+    'hero.tagline2': 'Desarrollador que sabe matemáticas; matemático que sabe desarrollar',
     'hero.sub': 'Especialista en IA',
     'hero.credit': 'Foto: Jack Stefanou',
     'hero.cta.github': 'GitHub',
@@ -60,6 +61,8 @@ export const ui = {
     'nav.contact': 'Contact',
 
     'hero.tagline': 'I build, ship, and explain full-stack AI systems.',
+    // Vacío hasta que Jack escriba la versión en inglés: la portada muestra solo la primera frase.
+    'hero.tagline2': '',
     'hero.sub': 'Full-stack developer · AI specialist',
     'hero.credit': 'Photo: Jack Stefanou',
     'hero.cta.github': 'GitHub',
